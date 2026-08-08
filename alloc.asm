@@ -46,7 +46,7 @@ main:
     push 0                  ; null - o windows escolhe
     call VirtualAlloc
     
-    test eax
+    cmp eax, 0
     jz loop_alloc
     ret
 

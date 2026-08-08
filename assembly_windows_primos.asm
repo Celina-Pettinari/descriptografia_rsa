@@ -9,7 +9,6 @@ extern CreateFileA
 extern WriteFile
 extern CloseHandle
 extern VirtualFree          ; chama VirtualFree da mesma biblioteca
-extern ExitProcess          ; chama a funcao ExitProcess da mesma lib
 
 extern _alloc
 extern _divide
@@ -22,6 +21,7 @@ endereco dd 0               ; endereco do vetor usando 4 bytes
 tamanho dd 0                ; tamanho do vetor
 top_heap dd 0               ; ultimo byte armazenado
 num_heap dd 0               ; quantidade de numeros primos
+retorno dd 0
 
 nome db "vetor_asm_win.txt", 0h
 
@@ -29,24 +29,24 @@ nome db "vetor_asm_win.txt", 0h
 
 section .text
 _gerar_primos:
+    pop dword [retorno]
     xor ecx, ecx
-    push ecx
 
 
 loop_alloc:
-    pop ecx
     inc ecx
     cmp ecx, 6
     jz fim
     
-    push ecx
     call _alloc
-    test eax
+    mov dword [endereco], eax
+    mov dword [tamanho], eax
+    
+    cmp dword [endereco], 0
     jz loop_alloc
     
-    mov dword [endereco], eax
+    mov eax, [endereco]
     mov dword [top_heap], eax
-    mov dword [tamanho], edx
     
     pop eax                 ; resgata o segundo parametro do c
     pop edx                 ; resgata o primeiro parametro
@@ -54,10 +54,11 @@ loop_alloc:
     
 main:
     push dword [endereco]
-    push dword [tamanho]
+    push tamanho
     push dword [top_heap]
     
     call _divide
+    mov dword [top_heap], eax
     jmp arquivo
 
 arquivo:
@@ -67,15 +68,15 @@ arquivo:
     push 0                  ; lpSecurityAttributes = NULL
     push 0                  ; dwShareMode = NULL
     push 0xC0000000         ; GENERIC_READ | GENERIC_WRITE
-    push dword [nome]       ; lpFileName
+    push nome       ; lpFileName
     call CreateFileA
     
-    test eax
-    js arquivo
+    cmp eax, 0
+    je arquivo
     
     push 0                  ; lpOverlapped = NULL
     push ecx                ; lpNumberOfBytesWritten
-    push adx                ; nNumberOfBytesToWrite
+    push edx                ; nNumberOfBytesToWrite
     push dword [endereco]   ; lpBuffer
     push eax                ; hFile
     call WriteFile
@@ -89,8 +90,8 @@ fim:
     
     push 0x8000             ; MEM_RELEASE
     push 0                  ; exigencia do MEM_RELEASE
-    push [endereco]
+    push dword [endereco]
     call VirtualFree
     
     push 0                  ; return 0
-    call ExitProcess        ; syscall finalizar programa
+    ret
