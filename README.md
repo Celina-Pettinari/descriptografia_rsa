@@ -7,5 +7,6 @@ se executar, reinicie o pc pelo botao liga/desliga ou tira da tomada
 
 ## Brach de seguranca para minha parte
 ### programa nasm
-3 modulos em funcao de c++ que gera gera numeros primos em um arquivo txt <br>
-https://onlinegdb.com/JV4UJ6Qmsc
+3 modulos de uma funcao de c++ que gera gera numeros primos em um arquivo txt <br>
+windows - https://onlinegdb.com/JV4UJ6Qmsc <br>
+linux - https://onlinegdb.com/V-NLsftnD
