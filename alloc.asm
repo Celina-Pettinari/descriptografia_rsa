@@ -6,19 +6,21 @@
 ;   2- dwSize: tamanho desejado
 ;   3- flAllocationType: o que vai fazer
 ;   4- flProtect: como é armazenado
-; o endereco é retornado em eax, sendo null para falha
-; edx - tamanho do endereco, ecx - controle de loop
+; registradores:
+;   eax - retorno
+;   edx - tamanho de alocacao da tentativa
+;   ecx - controle de loop
 
 
 ; ----------------------------------------------------------------------------
 
 
-BITS 32                     ; define como win-32
-global _alloc               ; nome de exportacao do modulo
+BITS 32                         ; define como win-32
+global _alloc                   ; nome de exportacao do modulo
 
-extern VirtualAlloc         ; chama a funcao VirtualAlloc da lib kernel32.dll
+extern _VirtualAlloc@16         ; chama a funcao VirtualAlloc da lib kernel32.dll
 
-%define MiB_64 67108864     ; troca esse nome pelo valor de 64Mib em byte
+%define KB_400 409600           ; troca esse nome pelo valor de 400KB em byte
 
 
 section .text
@@ -32,29 +34,32 @@ start:
 
     inc ecx
     cmp ecx, 4
-    jz fim                  ; goto se flag zero == true
+    jz fim                      ; goto se flag zero == true
     
-    mov edx, 314572800       ; inicia em 300 MB
+    mov edx, 524288000          ; inicia em 500 MB em KB
 
 
 main:
+; tenta fazer a alocacao
+
     xor eax, eax
     
-    push 0x04               ; PAGE_READWRITE
-    push 0x3000             ; MEM_COMMIT | MEM_RESERVE
+    push 0x04                   ; PAGE_READWRITE
+    push 0x3000                 ; MEM_COMMIT | MEM_RESERVE
     push edx
-    push 0                  ; null - o windows escolhe
-    call VirtualAlloc
+    push 0                      ; null - o windows escolhe
+    call _VirtualAlloc@16
     
-    cmp eax, 0
+    cmp eax, 0                  ; aex == 0, falha na alocacao
     jz loop_alloc
     ret
 
 
 loop_alloc:
-; faz edx - 64 MiB
+; faz edx - 400 KB
+; volta para main se edx > 0
 
-    sub edx, MiB_64
+    sub edx, KB_400
     jle start
     jmp main
 
