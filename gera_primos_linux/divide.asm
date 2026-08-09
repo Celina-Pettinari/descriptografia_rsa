@@ -4,9 +4,9 @@
 ; depois é feito o mesmo teste com cada numero do vetor
 ; por ultimo o canditado é armazenado
 ; registradores:
-;   rax - 32 bits baixos do numero primo (os ultimos 32)
-;   rdx - os 32 bits superiores
-;   ecx - bytes de pulo atual
+;   rax - 64 bits baixos do numero primo (os ultimos 64)
+;   rdx - os 64 bits superiores
+;   rcx - bytes de pulo atual
 ; estado dos registradores pós divisão:
 ;   rax - resultado
 ;   rdx - resto
@@ -14,132 +14,132 @@
 ; ------------------------------------------------------------------------
 
 
-BITS 32                         ; define como win-32
-global _divide                  ; nome de exportacao do modulo
+BITS 64                         ; define como win-64
+global divide                   ; nome de exportacao do modulo
 
 
 section .bss
-    byte_8 resb 8               ; edx com eax
+    byte_16 resb 16             ; rdx com rax
 
 
 section .data
-    num_eax dd 1                ; backup do eax
-    num_edx dd 1                ; backup do edx
-    num_ecx dd 0                ; ultimo byte armazenado
+    num_rax dq 1                ; backup do rax
+    num_rdx dq 1                ; backup do rdx
+    num_rcx dq 0                ; ultimo byte armazenado
 
-    num_3 dd 3                  ; num_3 == 3
-    num_5 dd 5
-    num_7 dd 7
+    num_3 dq 3                  ; num_3 == 3
+    num_5 dq 5
+    num_7 dq 7
     
-    endereco dd 0               ; endereco do vetor usando 4 bytes
-    tamanho dd 0                ; tamanho do vetor em bytes
-    quantidade dd 0             ; quantidade de numeros primos
+    endereco dq 0               ; endereco do vetor usando 8 bytes
+    tamanho dq 0                ; tamanho do vetor em bytes
+    quantidade dq 0             ; quantidade de numeros primos
 
 
 section .text
-_divide:
+divide:
 ; pega os paramatros da funcão
 
-    mov eax, [esp + 4]
-    mov edx, [esp + 8]
-    mov ecx, [esp + 16]
+    mov rax, [rsp + 4]
+    mov rdx, [rsp + 8]
+    mov rcx, [rsp + 16]
     
-    mov dword [tamanho], edx
-    mov dword [endereco], ecx
+    mov qword [tamanho], rdx
+    mov qword [endereco], rcx
     
-    mov dword [byte_8], ecx
-    add ecx, 4
-    mov dword [byte_8 + 4], ecx
+    mov qword [byte_16], rcx
+    add rcx, 4
+    mov qword [byte_16 + 4], rcx
     
     
 main:
 ; faz backup, incrementa e atualiza o backup
 ; divide, testa o resto e faz backup
-; se passou zera ecx
+; se passou zera rcx
 
-    mov eax, [num_eax]
-    mov edx, [num_edx]
+    mov rax, [num_rax]
+    mov rdx, [num_rdx]
     
-    add eax, 2
-    adc edx, 0
-    mov dword [num_eax], eax
-    mov dword [num_edx], edx
+    add rax, 2
+    adc rdx, 0
+    mov qword [num_rax], rax
+    mov qword [num_rdx], rdx
     
-    mov dword [num_eax], eax
-    mov dword [num_edx], edx
+    mov qword [num_rax], rax
+    mov qword [num_rdx], rdx
     
-    div dword [num_3]
-    cmp edx, 0
+    div qword [num_3]
+    cmp rdx, 0
     jz main
     
-    mov eax, [num_eax]
-    mov edx, [num_edx]
+    mov rax, [num_rax]
+    mov rdx, [num_rdx]
     
-    div dword [num_5]
-    cmp edx, 0
+    div qword [num_5]
+    cmp rdx, 0
     jz main
     
-    mov eax, [num_eax]
-    mov edx, [num_edx]
+    mov rax, [num_rax]
+    mov rdx, [num_rdx]
     
-    div dword [num_7]
-    cmp edx, 0
+    div qword [num_7]
+    cmp rdx, 0
     jz main
     
-    xor ecx, ecx
+    xor rcx, rcx
 
 
 div_vetor:
 ; faz backup, divide e verifica se o tamanho de bytes == tamanho
-; se não, faz backup do ecx, avanca no heap e salva em um "unico registrador"
+; se não, faz backup do rcx, avanca no heap e salva em um "unico registrador"
     
-    mov eax, [num_eax]
-    mov edx, [num_edx]
+    mov rax, [num_rax]
+    mov rdx, [num_rdx]
     
-    div dword [byte_8]
-    cmp edx, 0
+    div qword [byte_16]
+    cmp rdx, 0
     jz main
     
-    cmp dword [tamanho], ecx
+    cmp qword [tamanho], rcx
     jz vetor
     
-    mov dword [num_ecx], ecx
-    mov ecx, [endereco]
+    mov qword [num_rcx], rcx
+    mov rcx, [endereco]
     
-    add ecx, [num_ecx]
-    mov dword [byte_8], ecx
-    add ecx, 4
+    add rcx, [num_rcx]
+    mov qword [byte_16], rcx
+    add rcx, 4
     
-    mov dword [byte_8 + 4], ecx
+    mov qword [byte_16 + 4], rcx
     
-    mov ecx, [num_ecx]
-    add ecx, 4
+    mov rcx, [num_rcx]
+    add rcx, 4
     jmp div_vetor
     
     
 vetor:
-; backup, move edx e eax, para os proximos 16 bytes do endereco
-; verifica se tamanho == ecx
+; backup, move rdx e rax, para os proximos 16 bytes do endereco
+; verifica se tamanho == rcx
 
-    mov eax, [num_eax]
-    mov edx, [num_edx]
+    mov rax, [num_rax]
+    mov rdx, [num_rdx]
     
-    mov dword [endereco + ecx], edx
-    add ecx, 4
-    mov dword [endereco + ecx], eax
+    mov qword [endereco + rcx], rdx
+    add rcx, 4
+    mov qword [endereco + rcx], rax
     
-    inc dword [quantidade]
+    inc qword [quantidade]
     
-    add edx, [tamanho]
-    sub edx, 16
-    sub edx, ecx
-    cmp edx, 0
+    add rdx, [tamanho]
+    sub rdx, 16
+    sub rdx, rcx
+    cmp rdx, 0
     jle fim
     
     jmp main
 
 
 fim:
-    mov eax, [endereco + ecx]
-    mov edx, ecx
+    mov rax, [endereco + rcx]
+    mov rdx, rcx
     ret
