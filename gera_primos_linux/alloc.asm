@@ -18,25 +18,27 @@
 BITS 32                         ; define como win-32
 global _alloc                   ; nome de exportacao do modulo
 
-extern _VirtualAlloc@16         ; chama a funcao VirtualAlloc da lib kernel32.dll
-
 %define KB_400 409600           ; troca esse nome pelo valor de 400KB em byte
 
+section .data
+    tentativa dd 0
+    my_ecx db 0
+    
+    MB_500 db 0
 
 section .text
 _alloc:
-    xor ecx, ecx
 
 
 start:
-; incrementa ecx
+; incrementa my_ecx
 ; se edx <= 0, ocorreu falha, entao tenta mais tres vezes e finaliza
 
-    inc ecx
-    cmp ecx, 4
+    inc dword [my_ecx]
+    cmp dword [my_ecx], 4
     jz fim                      ; goto se flag zero == true
     
-    mov edx, 524288000          ; inicia em 500 MB em KB
+    mov dword[MB_500], 524288000
 
 
 main:
@@ -44,22 +46,25 @@ main:
 
     xor eax, eax
     
-    push 0x04                   ; PAGE_READWRITE
-    push 0x3000                 ; MEM_COMMIT | MEM_RESERVE
-    push edx
-    push 0                      ; null - o windows escolhe
-    call _VirtualAlloc@16
-    
-    cmp eax, 0                  ; aex == 0, falha na alocacao
+    mov eax, 192                ; Número da syscall sys_mmap2 (0xc0)
+    xor ebx, ebx                ; ebx = NULL (O kernel escolhe o endereço)
+    mov ecx, [MB_500]           ; ecx = Tamanho em bytes (ex: 1 página de 4KB)
+    mov edx, 0x3                ; edx = Permissões de leitura e escrita
+    mov esi, 0x22               ; esi = Flags de mapeamento
+    mov edi, -1                 ; edi = fd (File descriptor deve ser -1 para anônimo)
+    xor ebp, ebp                ; ebp = offset (Deve ser 0)
+    int 0x80                    ; Interrupção do kernel do Linux 32-bit
+
+    cmp eax, -1                 ; Verifica se houve erro (MAP_FAILED)
     jz loop_alloc
     ret
 
 
 loop_alloc:
-; faz edx - 400 KB
-; volta para main se edx > 0
+; faz MB_500 - 400 KB
+; volta para main se MB_500 > 0
 
-    sub edx, KB_400
+    sub dword [MB_500], KB_400
     jle start
     jmp main
 
