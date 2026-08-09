@@ -5,9 +5,8 @@ se executar, reinicie o pc pelo botao liga/desliga ou tira da tomada
 
 <br>
 
-## descriptografia_rsa
-A gente vai usando como drive compartilhado e backup
-
+## Brach de seguranca para minha parte
+programa nasm - 3 modulos em funcao de c++ que gera gera numeros primos em um arquivo txt
 <br>
 
 ### Codigos gdb
