@@ -39,16 +39,20 @@ int main() {
     //---------------------------------------------------------------------------
     Num = Primo_1 * Primo_2;
     
+    cout << "Num criado" << endl;
+    
     Chave_pub[0] = Num;
     Chave_pri[0] = Num;
         
     Tot = (Primo_1 - 1) * (Primo_2 - 1);
     
+    cout << "Tot criado" << endl;
+    
     int resultado_euclid = 0;
     int i = 2;
     while(resultado_euclid == 0) {
         
-        resultado_euclid = Euclid(Num, i);
+        resultado_euclid = Euclid(Tot, i);
         if(resultado_euclid == 0){
             i++; //i é o expoente da chave publica !NESSE WHILE APENAS!
         }
@@ -56,12 +60,16 @@ int main() {
     
     Num_pub = i; // agora sim, temos o expoente publico
     
+    cout << "expoente publico criado" << endl;
+    
     Num_pri = 2;
     
     while((Num_pub * Num_pri) % Tot != 1) {
         
         Num_pri++;
     }
+    
+    cout << "expoente privado criado" << endl;
     
     if((Num_pub * Num_pri) % Tot == 1) {
         
