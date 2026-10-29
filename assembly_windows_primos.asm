@@ -1,4 +1,4 @@
-;   para desempenho no lugar de mov e cmp, sera usado xor e or
+; para desempenho no lugar de mov e cmp, sera usado xor e or
 ; section: .text - codigo, .data - variaveis, .bss - variavel dinamica
 
 BITS 32     ; define como win-32
