@@ -1,16 +1,9 @@
-import numpy as np
-
-def produto(vetor):
-    product = np.outer(vetor, vetor)
-    product = product.ravel()
-    return product
-
-
-def matriz(mult1, mult2, product, saida1, saida2, saida3):
-    t = len(product)
+def produto(mult1, mult2, product):
+    t = len(mult1)
     
-    for i in range(t):
-        if product[i] not in saida3:
-            saida1.append(mult1[i])
-            saida2.append(mult2[i])
-            saida3.append(product[i])
+    for i in range(t*2):
+        c = t % i
+        l = t // i
+        
+        if mult1[c] * mult2[l] == product:
+            return mult1, mult2
