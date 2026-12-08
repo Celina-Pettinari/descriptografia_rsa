@@ -6,12 +6,11 @@ import numpy as np
 sim = ["Sim", "Yes", "sim", "yes", "S", "s", "Y", "y", "1", ""]
 
 col1, col2, product = [], [], []
+busca_txt = "result.txt”
 quant = 1000
 
 
 def in_out(col1, col2, product):
-    busca_txt = "result.txt"
-    
     primos = np.loadtxt(busca_txt, dtype=int)
     c1, c2 = np.meshgrid(primos, primos, indexing='ij')
     c1, c2 = c1.ravel(), c2.ravel()
@@ -52,4 +51,3 @@ while loop in sim:
             
             case 4:
                 loop = "nao"
-                
