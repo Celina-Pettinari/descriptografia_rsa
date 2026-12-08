@@ -42,9 +42,9 @@ void busca::init(int loop)
     
     if (!test)
     { 
-        txt << ++test << '\n';
-	txt << ++test << '\n';
-	txt << ++test << '\n';
+        ++test;
+	    txt << ++test << '\n';
+	    txt << ++test << '\n';
     }
 	     
     test += 2;
