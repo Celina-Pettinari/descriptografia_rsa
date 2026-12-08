@@ -6,4 +6,4 @@ A busca ocorre passando de impar em impar e dividindo por todos os números até
 >* setup.py - transforma os modulos em modulos python
 -----------------------------------------------
 >* main.py - código principal <br>
->* functions.py - função de criação de variavel e limpeza de dados
+>* functions.py - função de procura pela multiplicação
