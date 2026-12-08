@@ -12,9 +12,7 @@ quant = 1000
 
 def in_out():
     primos = np.loadtxt(busca_txt, dtype=int)
-    
-    coluna1, coluna2 = np.meshgrid(primos, primos, indexing='ij')
-    coluna1, coluna2 = coluna1.ravel(), coluna2.ravel()
+    coluna1[:] = coluna2[:] = primos[:] 
     return coluna1, coluna2
 
 
