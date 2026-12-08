@@ -10,21 +10,23 @@ busca_txt = "result.txt"
 quant = 1000
 
 
-def in_out(coluna1, coluna2):
+def in_out():
     primos = np.loadtxt(busca_txt, dtype=int)
+    
     coluna1, coluna2 = np.meshgrid(primos, primos, indexing='ij')
     coluna1, coluna2 = coluna1.ravel(), coluna2.ravel()
+    return coluna1, coluna2
 
 
 loop = "sim"
 while loop in sim:
     try:
         primos = np.loadtxt(busca_txt, dtype=int)
-        in_out(col1, col2)
+        col1, col2 = in_out()
             
     except FileNotFoundError:
         busca.init(busca_txt, quant)
-        in_out(col1, col2)
+        col1, col2 = in_out()
             
     else:
         print("\n\n  -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_")
@@ -38,7 +40,7 @@ while loop in sim:
             case 1:
                 quant = int(input("\n  Quantos primos quer encontrar? \n  "))
                 busca.init(busca_txt, quant)
-                in_out(col1, col2, product)
+                col1, col2 = in_out()
             
             case 2: 
                 print(f"\n  {col1} \n")
