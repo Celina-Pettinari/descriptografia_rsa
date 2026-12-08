@@ -22,6 +22,7 @@ def in_out(col1, col2, product):
 loop = "sim"
 while loop in sim:
     try:
+        primos = np.loadtxt(busca_txt, dtype=int)
         in_out(col1, col2, product)
             
     except FileNotFoundError:
@@ -38,8 +39,6 @@ while loop in sim:
         
         match resp:
             case 1:
-                novo = len(primos)
-
                 quant = int(input("\n  Quantos primos quer encontrar? \n  "))
                 busca.init(busca_txt, quant)
                 in_out(col1, col2, product)
@@ -53,3 +52,4 @@ while loop in sim:
             
             case 4:
                 loop = "nao"
+                
