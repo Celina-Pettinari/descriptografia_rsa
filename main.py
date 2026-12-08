@@ -12,8 +12,7 @@ quant = 1000
 
 def in_out():
     primos = np.loadtxt(busca_txt, dtype=int)
-    coluna1[:] = coluna2[:] = primos[:] 
-    return coluna1, coluna2
+    return primos, primos
 
 
 loop = "sim"
