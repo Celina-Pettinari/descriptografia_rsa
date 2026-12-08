@@ -5,28 +5,26 @@ import numpy as np
 
 sim = ["Sim", "Yes", "sim", "yes", "S", "s", "Y", "y", "1", ""]
 
-col1, col2, product = [], [], []
+col1, col2 = [], []
 busca_txt = "result.txt"
 quant = 1000
 
 
-def in_out(col1, col2, product):
+def in_out(coluna1, coluna2):
     primos = np.loadtxt(busca_txt, dtype=int)
-    c1, c2 = np.meshgrid(primos, primos, indexing='ij')
-    c1, c2 = c1.ravel(), c2.ravel()
-    
-    f.matriz(c1, c2, f.produto(primos), col1, col2, product)
+    coluna1, coluna2 = np.meshgrid(primos, primos, indexing='ij')
+    coluna1, coluna2 = coluna1.ravel(), coluna2.ravel()
 
 
 loop = "sim"
 while loop in sim:
     try:
         primos = np.loadtxt(busca_txt, dtype=int)
-        in_out(col1, col2, product)
+        in_out(col1, col2)
             
     except FileNotFoundError:
         busca.init(busca_txt, quant)
-        in_out(col1, col2, product)
+        in_out(col1, col2)
             
     else:
         print("\n\n  -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_")
@@ -48,6 +46,7 @@ while loop in sim:
             case 3:
                 resp2 = input("\n  Insira a chave publica: \n  ")
                 key_public = RSA.import_key(resp2)
+                num1, num2 = f.produto(col1, col2, key_public.n)
             
             case 4:
                 loop = "nao"
