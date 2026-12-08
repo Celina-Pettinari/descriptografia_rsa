@@ -6,7 +6,7 @@ import numpy as np
 sim = ["Sim", "Yes", "sim", "yes", "S", "s", "Y", "y", "1", ""]
 
 col1, col2, product = [], [], []
-busca_txt = "result.txt”
+busca_txt = "result.txt"
 quant = 1000
 
 
