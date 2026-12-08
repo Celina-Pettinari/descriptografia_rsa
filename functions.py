@@ -7,3 +7,4 @@ def produto(mult1, mult2, product):
         
         if mult1[c] * mult2[l] == product:
             return mult1[c], mult2[l]
+    return None, None
