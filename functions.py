@@ -10,8 +10,13 @@ def produto(primos, product):
 
 def key_private(e, num1, num2):
     phi = (num1-1) * (num2-1)
-    d = pow(e, -1, phi)
-    return d, phi
+    try:
+        d = pow(e, -1, phi)
+        return d, phi
+    
+    except ValueError:
+        print("\n  ERROR: primos invalido para essa chave \n ")
+        return -1, -1
 
 
 def descriptografia(mensagem, d, n):
