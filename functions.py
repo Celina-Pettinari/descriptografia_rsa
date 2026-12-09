@@ -1,10 +1,8 @@
-def produto(mult1, mult2, product):
-    t = len(mult1)
-    
-    for i in range(t**2):
-        c = i % t
-        l = i // t
+def produto(primos, product):
+    for primo in primos:
+        if product % primo == 0:
+            return primo, product//primo
         
-        if mult1[c] * mult2[l] == product:
-            return mult1[c], mult2[l]
+        elif primo >= product:
+            break
     return None, None
