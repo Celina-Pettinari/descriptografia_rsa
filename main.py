@@ -9,20 +9,19 @@ busca_txt = "result.txt"
 quant = 1000
 
 
-def leitura = lambda: with open(busca_txt, "r", encoding="utf-8") as txt:
-    return [int(line.strip()) for line in txt if line.strip()]
+def leitura():
+    with open(busca_txt, "r", encoding="utf-8") as txt:
+        return [int(line.strip()) for line in txt]
 
 
 loop = "sim"
 while loop in sim:
     try:
-        col1 = leitura()
-        col2 = col1[:]
+        primos = leitura()
             
     except FileNotFoundError:
         busca.init(busca_txt, quant)
-        col1 = leitura()
-        col2 = col1[:]
+        primos = leitura()
             
     else:
         print("\n\n  -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_")
@@ -36,8 +35,7 @@ while loop in sim:
             case 1:
                 quant = int(input("\n  Quantos primos quer encontrar? \n  "))
                 busca.init(busca_txt, quant)
-                col1 = leitura()
-                col2 = col1[:]
+                primos = leitura()
             
             case 2: 
                 print(f"\n  {col1} \n")
@@ -45,7 +43,7 @@ while loop in sim:
             case 3:
                 resp2 = input("\n  Insira a chave publica: \n  ")
                 key_public = RSA.import_key(resp2)
-                num1, num2 = f.produto(col1, col2, key_public.n)
+                num1, num2 = f.produto(primos, key_public.n)
             
             case 4:
                 loop = "nao"
