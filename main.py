@@ -70,7 +70,7 @@ while loop in sim:
                             resp2 = input("\n  Descriptografar mensagem? \n  ")
                             if resp2 in sim:
                                 while True:
-                                    bits = input("\n  Mensagem em binario: \n  ")
+                                    bits = int(input("\n  Mensagem em binario: \n  "))
                                     try:
                                         mensagem = f.descriptografia(bits, d, key_public.n)
                                         print(f"\n  Mensagem: \n  {mensagem}")
