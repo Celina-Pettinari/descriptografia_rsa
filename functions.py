@@ -1,6 +1,6 @@
 def produto(primos, product):
     for primo in primos:
-        if primo >= product:
+        if primo**2 >= product:
             break
         
         elif product % primo == 0:
