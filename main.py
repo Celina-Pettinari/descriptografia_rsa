@@ -38,7 +38,7 @@ while loop in sim:
                 primos = leitura()
             
             case 2: 
-                print(f"\n  {col1} \n")
+                print(f"\n  {primos} \n")
             
             case 3:
                 resp2 = input("\n  Insira a chave publica: \n  ")
