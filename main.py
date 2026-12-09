@@ -54,8 +54,8 @@ while loop in sim:
                             key_public = RSA.import_key(resp2)
                             num1, num2 = f.produto(primos, key_public.n)
                             break
-                     except ValueError:
-                         print("\n  ERROR: chave publica invalida \n ")
+                        except ValueError:
+                            print("\n  ERROR: chave publica invalida \n ")
                 
                 case 4:
                     loop = "nao"
