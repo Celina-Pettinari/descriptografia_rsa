@@ -5,5 +5,4 @@ def produto(primos, product):
         
         elif product % primo == 0:
             return primo, product//primo
-        
     return None, None
