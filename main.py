@@ -49,17 +49,19 @@ while loop in sim:
                 
                 case 3:
                     while True:
-                        path = input("\n  Caminho do arquivo com a chave pública: ").strip()
+                        caminho = input("\n  Caminho do arquivo com a chave pública: ").strip()
                         try:
-                            with open(path, "rb") as file:
+                            with open(caminho, "rb") as file:
                                 dados = file.read()
                                 key_public = RSA.import_key(dados)
 
                             num1, num2 = f.produto(primos, key_public.n)
                             break
+                        
                         except ValueError:
                             print("\n  ERROR: chave publica invalida \n ")
-                
+                        except FileNotFoundError:
+                            print("\n  ERROR: arquivo nao encontrado \n ")
                 case 4:
                     loop = "nao"
             break
