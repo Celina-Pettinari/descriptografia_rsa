@@ -78,6 +78,8 @@ while loop in sim:
                                             break
                                         except ValueError:
                                             print("\n  ERROR: codigo invalido \n ")
+                            else:
+                                print("\n  ERROR: primos invalido para essa chave \n ")
                         else:
                             print("\n  ERROR: primos faltando na lista \n ")
                 
