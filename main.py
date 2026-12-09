@@ -22,34 +22,38 @@ while loop in sim:
     except FileNotFoundError:
         busca.init(busca_txt, quant)
         primos = leitura()
+    
+    while True:
+        try:
+            print("\n\n  -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_")
+            resp = int(input("  O que quer fazer?" +
+                        "\n  1 - Encontrar novos números primos" +
+                        "\n  2 - Ver primos encontrados" +
+                        "\n  3 - Quebrar RSA \n  "
+                        "\n  4 - sair \n  "))
             
-    else:
-        print("\n\n  -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_")
-        resp = int(input("  O que quer fazer?" +
-                           "\n  1 - Encontrar novos números primos" +
-                           "\n  2 - Ver primos encontrados" +
-                           "\n  3 - Quebrar RSA \n  "
-                           "\n  4 - sair \n  "))
-        
-        match resp:
-            case 1:
-                while True:
-                    try:
-                        quant = int(input("\n  Quantos primos quer encontrar? \n  "))
-                        break
-                    except ValueError:
-                        pass
+            match resp:
+                case 1:
+                    while True:
+                        try:
+                            quant = int(input("\n  Quantos primos quer encontrar? \n  "))
+                            break
+                        except ValueError:
+                            pass
+                            
+                    busca.init(busca_txt, quant)
+                    primos = leitura()
                 
-                busca.init(busca_txt, quant)
-                primos = leitura()
-            
-            case 2: 
-                print(f"\n  {primos} \n")
-            
-            case 3:
-                resp2 = input("\n  Insira a chave publica: \n  ")
-                key_public = RSA.import_key(resp2)
-                num1, num2 = f.produto(primos, key_public.n)
-            
-            case 4:
-                loop = "nao"
+                case 2: 
+                    print(f"\n  {primos} \n")
+                
+                case 3:
+                    resp2 = input("\n  Insira a chave publica: \n  ")
+                    key_public = RSA.import_key(resp2)
+                    num1, num2 = f.produto(primos, key_public.n)
+                
+                case 4:
+                    loop = "nao"
+            break
+        except ValueError:
+            pass
