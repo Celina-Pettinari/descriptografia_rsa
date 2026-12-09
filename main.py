@@ -74,7 +74,7 @@ while loop in sim:
                                         try:
                                             bits = int(input("\n  Mensagem em binario: \n  "), 2)
                                             mensagem = f.descriptografia(bits, d, key_public.n)
-                                            print(f"\n  Mensagem: \n  {chr(mensagem)}")
+                                            print(f"\n  Mensagem: \n  {f.converte(mensagem)}")
                                             break
                                         except ValueError:
                                             print("\n  ERROR: codigo invalido \n ")
