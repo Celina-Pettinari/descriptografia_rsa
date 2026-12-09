@@ -23,8 +23,6 @@ def descriptografia(mensagem, d, n):
 
 
 def converte(mensagem):
-    t = mensagem.bit_length()
-    while t % 8 != 0:
-        t += 1
-    t //= 8
+    t = (mensagem.bit_length() + 7) // 8
+    t = t or 1
     return mensagem.to_bytes(t, "big").decode("utf-8")
