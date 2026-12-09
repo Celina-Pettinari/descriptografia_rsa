@@ -15,7 +15,6 @@ def key_private(e, num1, num2):
         return d, phi
     
     except ValueError:
-        print("\n  ERROR: primos invalido para essa chave \n ")
         return None, None
 
 
