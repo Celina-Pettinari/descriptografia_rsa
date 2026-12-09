@@ -11,7 +11,7 @@ primos = []
 
 def leitura():
     with open(busca_txt, "r", encoding="utf-8") as txt:
-        return [int(line.strip()) for line in txt]
+        return [int(line.strip()) for line in txt if line.strip()]
 
 
 loop = "sim"
