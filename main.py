@@ -65,12 +65,12 @@ while loop in sim:
                         
                         if num1:
                             d, phi = f.key_private(key_public.e, num1, num2)
-                            print(f"\n  d (expoente privado): {d} \t phi (totiente de Euler: {phi}")
+                            print(f"\n  d (expoente privado): {d} \t phi (totiente de Euler): {phi}")
                             
                             resp2 = input("\n  Descriptografar mensagem? \n  ")
                             if resp2 in sim:
                                 while True:
-                                    bits = int(input("\n  Mensagem em binario: \n  "))
+                                    bits = int(input("\n  Mensagem em binario: \n  "), 2)
                                     try:
                                         mensagem = f.descriptografia(bits, d, key_public.n)
                                         print(f"\n  Mensagem: \n  {mensagem}")
