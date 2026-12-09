@@ -48,7 +48,7 @@ while loop in sim:
                     print(f"\n  {primos} \n")
                 
                 case 3:
-                    while true:
+                    while True:
                         resp2 = input("\n  Insira a chave publica: \n  ")
                         try:
                             key_public = RSA.import_key(resp2)
