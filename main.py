@@ -29,7 +29,7 @@ while loop in sim:
             resp = int(input("  O que quer fazer?" +
                         "\n  1 - Encontrar novos números primos" +
                         "\n  2 - Ver primos encontrados" +
-                        "\n  3 - Quebrar RSA \n  "
+                        "\n  3 - Descobrir RSA \n  "
                         "\n  4 - sair \n  "))
             
             match resp:
@@ -49,7 +49,7 @@ while loop in sim:
                 
                 case 3:
                     while True:
-                        caminho = input("\n  Caminho do arquivo com a chave pública: ").strip()
+                        caminho = input("\n  Caminho do arquivo com a chave pública: \n  ").strip()
                         try:
                             with open(caminho, "rb") as file:
                                 dados = file.read()
@@ -62,6 +62,22 @@ while loop in sim:
                             print("\n  ERROR: chave publica invalida \n ")
                         except FileNotFoundError:
                             print("\n  ERROR: arquivo nao encontrado \n ")
+                        
+                        if num1:
+                            d, phi = f.key_private(key_public.e, num1, num2)
+                            print(f"\n  d (expoente privado): {d} \t phi (totiente de Euler: {phi}")
+                            
+                            resp2 = input("\n  Descriptografar mensagem? \n  ")
+                            if resp2 in sim:
+                                while True:
+                                    bits = input("\n  Mensagem em binario: \n  ")
+                                    try:
+                                        mensagem = f.descriptografia(bits, d, key_public.n)
+                                        print(f"\n  Mensagem: \n  {mensagem}")
+                                        break
+                                    except ValueError:
+                                        print("\n  ERROR: codigo invalido \n ")
+                
                 case 4:
                     loop = "nao"
             break
