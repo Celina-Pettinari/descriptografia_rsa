@@ -44,7 +44,7 @@ while loop in sim:
                 primos = leitura()
             
             case 2: 
-                print(f"\n  {primo} \n")
+                print(f"\n  {primos} \n")
             
             case 3:
                 resp2 = input("\n  Insira a chave publica: \n  ")
