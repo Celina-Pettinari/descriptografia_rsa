@@ -48,9 +48,14 @@ while loop in sim:
                     print(f"\n  {primos} \n")
                 
                 case 3:
-                    resp2 = input("\n  Insira a chave publica: \n  ")
-                    key_public = RSA.import_key(resp2)
-                    num1, num2 = f.produto(primos, key_public.n)
+                    while true:
+                        resp2 = input("\n  Insira a chave publica: \n  ")
+                        try:
+                            key_public = RSA.import_key(resp2)
+                            num1, num2 = f.produto(primos, key_public.n)
+                            break
+                     except ValueError:
+                         print("\n  ERROR: chave publica invalida \n ")
                 
                 case 4:
                     loop = "nao"
