@@ -20,3 +20,11 @@ def key_private(e, num1, num2):
 
 def descriptografia(mensagem, d, n):
     return pow(mensagem, d, n)
+
+
+def converte(mensagem):
+    t = mensagem.bit_length()
+    while t % 8 != 0
+        t++
+    t //= 8
+    return mensagem.to_bytes(t, "big").decode("utf-8")
