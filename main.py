@@ -65,20 +65,21 @@ while loop in sim:
                         
                         if num1:
                             d, phi = f.key_private(key_public.e, num1, num2)
-                            print(f"\n  d (expoente privado): {d} \t phi (totiente de Euler): {phi}")
-                            
-                            resp2 = input("\n  Descriptografar mensagem? \n  ")
-                            if resp2 in sim:
-                                while True:
-                                    try:
-                                        bits = int(input("\n  Mensagem em binario: \n  "), 2)
-                                        mensagem = f.descriptografia(bits, d, key_public.n)
-                                        print(f"\n  Mensagem: \n  {mensagem}")
-                                        break
-                                    except ValueError:
-                                        print("\n  ERROR: codigo invalido \n ")
-                            else:
-                                print("\n  ERROR: primos faltando na lista \n ")
+                            if d != None:
+                                print(f"\n  d (expoente privado): {d} \t phi (totiente de Euler): {phi}")
+                                
+                                resp2 = input("\n  Descriptografar mensagem? \n  ")
+                                if resp2 in sim:
+                                    while True:
+                                        try:
+                                            bits = int(input("\n  Mensagem em binario: \n  "), 2)
+                                            mensagem = f.descriptografia(bits, d, key_public.n)
+                                            print(f"\n  Mensagem: \n  {mensagem}")
+                                            break
+                                        except ValueError:
+                                            print("\n  ERROR: codigo invalido \n ")
+                        else:
+                            print("\n  ERROR: primos faltando na lista \n ")
                 
                 case 4:
                     loop = "nao"
