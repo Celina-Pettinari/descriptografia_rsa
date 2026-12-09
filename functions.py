@@ -16,7 +16,7 @@ def key_private(e, num1, num2):
     
     except ValueError:
         print("\n  ERROR: primos invalido para essa chave \n ")
-        return -1, -1
+        return None, None
 
 
 def descriptografia(mensagem, d, n):
