@@ -38,7 +38,7 @@ while loop in sim:
                         quant = int(input("\n  Quantos primos quer encontrar? \n  "))
                         break
                     except ValueError:
-                         pass
+                        pass
                 
                 busca.init(busca_txt, quant)
                 primos = leitura()
