@@ -49,10 +49,11 @@ while loop in sim:
                 
                 case 3:
                     while True:
-                        caminho = input("\n  Caminho do arquivo da chave pública em .pem: ").strip()
+                        path = input("\n  Caminho do arquivo com a chave pública: ").strip()
                         try:
-                            with open(caminho, "rb") as file:
-                                key_public = serialization.load_pem_public_key(file.read())
+                            with open(path, "rb") as file:
+                                dados = file.read()
+                                key_public = RSA.import_key(dados)
 
                             num1, num2 = f.produto(primos, key_public.n)
                             break
