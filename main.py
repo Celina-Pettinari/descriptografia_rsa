@@ -33,12 +33,18 @@ while loop in sim:
         
         match resp:
             case 1:
-                quant = int(input("\n  Quantos primos quer encontrar? \n  "))
+                while True:
+                    try:
+                        quant = int(input("\n  Quantos primos quer encontrar? \n  "))
+                        break
+                    except ValueError:
+                         pass
+                
                 busca.init(busca_txt, quant)
                 primos = leitura()
             
             case 2: 
-                print(f"\n  {primos} \n")
+                print(f"\n  {primo} \n")
             
             case 3:
                 resp2 = input("\n  Insira a chave publica: \n  ")
