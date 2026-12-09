@@ -1,7 +1,6 @@
 from Crypto.PublicKey import RSA
 from cpp import busca
 import functions as f
-import numpy as np
 
 sim = ["Sim", "Yes", "sim", "yes", "S", "s", "Y", "y", "1", ""]
 
@@ -10,20 +9,20 @@ busca_txt = "result.txt"
 quant = 1000
 
 
-def in_out():
-    primos = np.loadtxt(busca_txt, dtype=int)
-    return primos, primos
+def leitura = lambda: with open(busca_txt, "r", encoding="utf-8") as txt:
+    return [int(line.strip()) for line in txt if line.strip()]
 
 
 loop = "sim"
 while loop in sim:
     try:
-        primos = np.loadtxt(busca_txt, dtype=int)
-        col1, col2 = in_out()
+        col1 = leitura()
+        col2 = col1[:]
             
     except FileNotFoundError:
         busca.init(busca_txt, quant)
-        col1, col2 = in_out()
+        col1 = leitura()
+        col2 = col1[:]
             
     else:
         print("\n\n  -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_")
@@ -37,7 +36,8 @@ while loop in sim:
             case 1:
                 quant = int(input("\n  Quantos primos quer encontrar? \n  "))
                 busca.init(busca_txt, quant)
-                col1, col2 = in_out()
+                col1 = leitura()
+                col2 = col1[:]
             
             case 2: 
                 print(f"\n  {col1} \n")
