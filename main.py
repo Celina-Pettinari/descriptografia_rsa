@@ -10,8 +10,8 @@ primos = []
 
 
 def leitura():
-    with open(busca_txt, "r", encoding="utf-8") as txt:
-        return [int(line.strip()) for line in txt if line.strip()]
+    with open(busca_txt, "r", encoding="utf-8") as file:
+        return [int(line.strip()) for line in file if line.strip()]
 
 
 loop = "sim"
@@ -49,9 +49,11 @@ while loop in sim:
                 
                 case 3:
                     while True:
-                        resp2 = input("\n  Insira a chave publica: \n  ")
+                        caminho = input("\n  Caminho do arquivo da chave pública em .pem: ").strip()
                         try:
-                            key_public = RSA.import_key(resp2)
+                            with open(caminho, "rb") as file:
+                                key_public = serialization.load_pem_public_key(file.read())
+
                             num1, num2 = f.produto(primos, key_public.n)
                             break
                         except ValueError:
