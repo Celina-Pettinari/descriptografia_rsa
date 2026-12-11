@@ -30,7 +30,7 @@ mpz_class busca::leitura()
 	}
 	
 	else
-	    { txt.close(); return 1; }
+	    { txt.close(); return 0; }
     }
         
 busca::busca(std::string nome) { txt.open(nome, ios::in | ios::out |
