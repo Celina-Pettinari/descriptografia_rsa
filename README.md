@@ -17,3 +17,5 @@ A busca ocorre passando de impar em impar e dividindo por todos os números até
 ### Método teste:
 * Passa por todos os impares apartir de 2, testando se consegue dividir pelo canditado.
 * Se teste passar da √canditado (teste * teste = canditado), assume o canditado como numero primo e o retorna
+
+## Main.py
