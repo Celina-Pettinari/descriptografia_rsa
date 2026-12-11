@@ -9,11 +9,11 @@
 
 int busca::teste(mpz_class test)
     {
-         for (mpz_class div = 3; div*div <= test; div+=2)
-	     if (test % div == 0)
-	         return 0;
+        for (mpz_class div = 3; div*div <= test; div+=2)
+	        if (test % div == 0)
+	            return 0;
          
-         return 1;
+        return 1;
     }
         
 mpz_class busca::leitura()
@@ -46,9 +46,9 @@ void busca::init(int loop)
 	    txt << ++test << '\n';
 	    txt << ++test << '\n';
     }
-	     
-    test += 2;
     
+    test += 2;
+	
     for (int i = 0; i < loop; test += 2)
         if (teste(test))
 	    { txt << test << '\n'; i++; }
