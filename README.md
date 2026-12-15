@@ -8,6 +8,7 @@ A busca ocorre passando de impar em impar e dividindo por todos os números até
 -----------------------------------------------
 >* main.py - código principal <br>
 >* functions.py - função de procura pela multiplicação
+-----------------------------------------------
 
 ## Busca Primos
 ### Método init:
