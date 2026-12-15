@@ -55,6 +55,7 @@ while loop in sim:
                         caminho = input("\n  Caminho do arquivo com a chave pública: \n  " +
                                        "* digite sair para voltar * \n  ").strip()
                         if caminho in sair:
+                            num1 = 0
                             break
                         
                         try:
@@ -70,9 +71,6 @@ while loop in sim:
                         except FileNotFoundError:
                             print("\n  ERROR: arquivo nao encontrado \n ")
 
-                    if caminho in sair:
-                        break
-                    
                     if num1:
                         d, phi = f.key_private(key_public.e, num1, num2)
                         if d != None:
@@ -92,7 +90,7 @@ while loop in sim:
                                         break
                                     except ValueError:
                                         print("\n  ERROR: codigo invalido \n ")
-                        else:
+                        elif not num1 and caminho not in sair:
                             print("\n  ERROR: primos invalido para essa chave \n ")
                     else:
                         print("\n  ERROR: primos faltando na lista \n ")
