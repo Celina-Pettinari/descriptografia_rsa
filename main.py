@@ -69,7 +69,10 @@ while loop in sim:
                             print("\n  ERROR: chave publica invalida \n ")
                         except FileNotFoundError:
                             print("\n  ERROR: arquivo nao encontrado \n ")
-                        
+
+                    if caminho in sair:
+                        break
+                    
                     if num1:
                         d, phi = f.key_private(key_public.e, num1, num2)
                         if d != None:
