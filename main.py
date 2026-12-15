@@ -90,9 +90,9 @@ while loop in sim:
                                         break
                                     except ValueError:
                                         print("\n  ERROR: codigo invalido \n ")
-                        elif not num1 and caminho not in sair:
+                        else:
                             print("\n  ERROR: primos invalido para essa chave \n ")
-                    else:
+                    elif not num1 and caminho not in sair:
                         print("\n  ERROR: primos faltando na lista \n ")
                 
                 case 4:
