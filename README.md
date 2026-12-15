@@ -31,9 +31,11 @@ Imprime a variável criada com os numeros do arquivo.
 ### 3 - Descobrir RSA:
 pede a chave publica do RSA e obtem o N da chave pela biblioteca PyCryptodome e chama a função produto do módulo functions.py:
 > produto - calcula o dois multiplos dividindo todos os primos do arquivo por N, ou até ultrapassar a raiz de N (√n). <br>
-após o retorno chama a função key_private do mesmo módulo: <br>
+após o retorno chama a função key_private do mesmo módulo:
+<br>
 > key private: recebe os dois multiplos e calcula phi por (num1 - 1) * (num2 - 1), depois calcula o modulo inverso por meio da função pow(e, -1, phi), onde o E obtem pela biblioteca, e retorna d e phi
-após exibe a chave privada encontrada e pergunta se deseja descriptografar uma mensagem criptografada em binario. Em caso afirmativo chama as funções: <br>
+<br>
+após exibe a chave privada encontrada e pergunta se deseja descriptografar uma mensagem criptografada em binario. Em caso afirmativo chama as funções:
 > * descriptografia - usa pow(mensagem, d, n) para descriptografar.
 > * converte - converte em um texto legivel e o retorna
 
