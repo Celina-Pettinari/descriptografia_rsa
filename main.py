@@ -3,6 +3,7 @@ from cpp import busca
 import functions as f
 
 sim = ["Sim", "Yes", "sim", "yes", "S", "s", "Y", "y", "1", ""]
+sair = ["Sair", "Cancelar", "Cancel", "Exit", "sair", "exit", "cancelar", "cancel"]
 
 busca_txt = "result.txt"
 quant = 1000
@@ -26,7 +27,7 @@ while loop in sim:
     while True:
         try:
             print("\n\n  -_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_")
-            resp = int(input("  O que quer fazer?" +
+            resp = int(input("  * O que quer fazer?" +
                         "\n  1 - Encontrar novos números primos" +
                         "\n  2 - Ver primos encontrados" +
                         "\n  3 - Descobrir RSA \n  "
@@ -36,20 +37,26 @@ while loop in sim:
                 case 1:
                     while True:
                         try:
-                            quant = int(input("\n  Quantos primos quer encontrar? \n  "))
+                            quant = int(input("\n  Quantos primos quer encontrar? \n  " +
+                                             "* digite 0 para voltar * \n  "))
                             break
                         except ValueError:
                             pass
-                            
-                    busca.init(busca_txt, quant)
-                    primos = leitura()
+
+                    if quant:
+                        busca.init(busca_txt, quant)
+                        primos = leitura()
                 
                 case 2: 
                     print(f"\n  {primos} \n")
                 
                 case 3:
                     while True:
-                        caminho = input("\n  Caminho do arquivo com a chave pública: \n  ").strip()
+                        caminho = input("\n  Caminho do arquivo com a chave pública: \n  " +
+                                       "* digite sair para voltar * \n  ").strip()
+                        if caminho in sair:
+                            break
+                        
                         try:
                             with open(caminho, "rb") as file:
                                 dados = file.read()
@@ -72,7 +79,11 @@ while loop in sim:
                             if resp2 in sim:
                                 while True:
                                     try:
-                                        bits = int(input("\n  Mensagem em binario: \n  "), 2)
+                                        bits = int(input("\n  Mensagem em binario: \n  " +
+                                                        "* digite 0 para voltar * \n  "), 2)
+                                        if bits == 0:
+                                            break
+                                        
                                         mensagem = f.descriptografia(bits, d, key_public.n)
                                         print(f"\n  Mensagem: \n  {f.converte(mensagem)}")
                                         break
